@@ -17,3 +17,18 @@ def is_gray(hex_color: str) -> bool:
     """Определяет, является ли цвет оттенком серого (R == G == B)."""
     red, green, blue = _parse_hex_rgb(hex_color)
     return red == green == blue
+
+
+def to_gray(hex_color: str) -> tuple[int, int, int]:
+    """Возвращает добавки (dR, dG, dB) для приведения цвета к серому."""
+    red, green, blue = _parse_hex_rgb(hex_color)
+    target = max(red, green, blue)
+    return target - red, target - green, target - blue
+
+
+if __name__ == "__main__":
+    gray_sample = "#F0F0F0"
+    color_sample = "#666999"
+    print(f"is_gray('{gray_sample}') -> {is_gray(gray_sample)}")
+    print(f"is_gray('{color_sample}') -> {is_gray(color_sample)}")
+    print(f"to_gray('{color_sample}') -> {to_gray(color_sample)}")
